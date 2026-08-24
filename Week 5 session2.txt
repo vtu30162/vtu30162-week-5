@@ -1,0 +1,120 @@
+import java.util.*;
+
+public class Main {
+
+    public static int[] maxSubarray(int[] arr) {
+        // Maximum subarray sum - Kadane's Algorithm
+        int current = arr[0];
+        int maxSubarray = arr[0];
+
+        // Maximum subsequence sum
+        int maxElement = arr[0];
+        int maxSubsequence = 0;
+
+        for (int i = 1; i < arr.length; i++) {
+            current = Math.max(arr[i], current + arr[i]);
+            maxSubarray = Math.max(maxSubarray, current);
+
+            maxElement = Math.max(maxElement, arr[i]);
+        }
+
+        // If all elements are negative, choose the largest element
+        if (maxElement < 0) {
+            maxSubsequence = maxElement;
+        } else {
+            // Add all positive elements
+            for (int num : arr) {
+                if (num > 0) {
+                    maxSubsequence += num;
+                }
+            }
+        }
+
+        return new int[]{maxSubarray, maxSubsequence};
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int n = sc.nextInt();
+
+            int[] arr = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+
+            int[] result = maxSubarray(arr);
+
+            System.out.println(result[0] + " " + result[1]);
+        }
+
+        sc.close();
+    }
+}
+
+
+OUTPUT:
+
+
+Input (stdin)
+2
+4
+1 2 3 4
+6
+2 -1 2 3 4 -5
+Your Output (stdout)
+10 10
+10 11
+Expected Output
+10 10
+10 11
+
+
+
+class Solution {
+    public int maxSubarraySumCircular(int[] nums) {
+        int totalSum = 0;
+
+        int currentMax = 0;
+        int maxSum = nums[0];
+
+        int currentMin = 0;
+        int minSum = nums[0];
+
+        for (int num : nums) {
+            // Maximum subarray
+            currentMax = Math.max(num, currentMax + num);
+            maxSum = Math.max(maxSum, currentMax);
+
+            // Minimum subarray
+            currentMin = Math.min(num, currentMin + num);
+            minSum = Math.min(minSum, currentMin);
+
+            totalSum += num;
+        }
+
+        // All elements are negative
+        if (maxSum < 0) {
+            return maxSum;
+        }
+
+        // Maximum of normal and circular subarray
+        return Math.max(maxSum, totalSum - minSum);
+    }
+}
+
+
+OUTPUT:
+
+
+Input
+nums =
+[1,-2,3,-2]
+Output
+3
+Expected
+3
